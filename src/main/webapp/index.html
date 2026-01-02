@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>FilmMatch</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="Logo/Logo.png">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="header" role="banner" aria-label="Beranda FilmMatch">
+    <!-- BAR 1: Brand -->
+    <div id="homeLink" class="header__inner">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">
+          <img src="Logo/Logo.png" alt="FilmMatch Logo" />
+        </div>
+        <div>
+          <h1 class="brand__name">FilmMatch</h1>
+          <span class="brand__tagline">Rekomendasi Film</span>
+        </div>
+      </div>
+
+      <nav class="header__nav" aria-label="Navigasi utama">
+        <!-- menu bisa ditambah di sini -->
+      </nav>
+    </div>
+
+    <!-- BAR 2: Filter container khusus (1 garis, simetris) -->
+    <div class="filterbar">
+      <section class="filterbar__inner" aria-labelledby="filterTitle">
+        <h2 id="filterTitle" class="sr-only">Filter film</h2>
+
+        <div class="field">
+          <label for="q" class="label">Judul</label>
+          <input id="q" class="input input--sm" placeholder="Cari judul..." autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="genre" class="label">Genre</label>
+          <select id="genre" class="input input--sm">
+            <option value="">Semua</option>
+            <option>Action</option><option>Adventure</option>
+            <option>Comedy</option><option>Drama</option>
+            <option>Thriller</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="minRating" class="label">Min ⭐</label>
+          <input id="minRating" class="input input--sm" type="number" min="0" max="5" step="0.1" placeholder="0–5" />
+        </div>
+
+        <div class="field">
+          <label for="yearMin" class="label">Year min</label>
+          <input id="yearMin" class="input input--sm" type="number" placeholder="2000" />
+        </div>
+
+        <div class="field">
+          <label for="yearMax" class="label">Year max</label>
+          <input id="yearMax" class="input input--sm" type="number" placeholder="2025" />
+        </div>
+
+        <div class="field">
+          <label for="sortBy" class="label">Sort</label>
+          <select id="sortBy" class="input input--sm">
+            <option value="">Default</option>
+            <option value="rating_desc">Rating - Tinggi ke Rendah</option>
+            <option value="rating_asc">Rating - Rendah ke Tinggi</option>
+            <option value="year_desc">Tahun - Baru ke Lama</option>
+            <option value="year_asc">Tahun - Lama ke Baru</option>
+          </select>
+        </div>
+
+        <div class="filterbar__actions">
+          <button id="btnCari" class="btn btn--sm" type="button">Cari</button>
+          <button id="btnTop" class="btn btn-ghost btn--sm" type="button">Top 20</button>
+          <button id="btnReset" class="btn btn-ghost btn--sm" type="button">Reset</button>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <section aria-live="polite" aria-busy="false">
+      <div id="grid" class="grid"></div>
+
+      <div id="empty" class="empty hidden">
+        <div class="empty__icon">🔎</div>
+        <h3>Tidak ada hasil</h3>
+        <p>Coba kata kunci lain atau longgarkan filter.</p>
+      </div>
+
+      <div id="pager" class="pager"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © <span id="yearNow"></span> • FilmMatch - Rekomendasi Film
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
